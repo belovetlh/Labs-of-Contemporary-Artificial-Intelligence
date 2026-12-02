@@ -8,7 +8,7 @@
 
 ## 复现步骤
 
-环境：Python 3.13.2，PyTorch 2.10（要求 PyTorch 2.3 及以上）。有 NVIDIA GPU 时自动使用 GPU 和混合精度，否则自动退回 CPU，代码无需修改。CIFAR-10 在首次运行时由 `torchvision` 自动下载到 `data/`（约 170 MB）。
+本地复现环境为 Python 3.13.2、PyTorch 2.10.0、torchvision 0.25.0，依赖版本见 requirements.txt。正式训练使用 Kaggle Tesla T4、Python 3.13.16、PyTorch 2.11.0+cu130、torchvision 0.26.0+cu130、NumPy 2.1.3 和 CUDA 13.0，采用混合精度。首次获取数据及 ImageNet 权重需要联网。有 NVIDIA GPU 时自动使用 GPU 和混合精度，否则自动退回 CPU，代码无需修改。CIFAR-10 在首次运行时由 `torchvision` 自动下载到 `data/`（约 170 MB）。
 
 **1. 获取代码并安装依赖**
 
@@ -48,23 +48,33 @@ python run_experiments.py --group all
 python compare.py --group all
 ```
 
-在 Kaggle 上运行的完整步骤见 [`notebooks/kaggle_run.ipynb`](notebooks/kaggle_run.ipynb)。
+按组运行时，将 `all` 换成分组名，例如 `python run_experiments.py --group final` 仅重训两个 200 轮候选。每项运行默认写入 `outputs/<实验名>/`，批量入口会按其中的 results.json 跳过已完成项。需要从头另跑时，使用新的输出目录，例如 `python run_experiments.py --group final -- --output-dir outputs/repeat`，并以 `python compare.py --group final --output-dir outputs/repeat` 生成对应汇总。断点续训应沿用完全相同的配置。
+
+Kaggle 分组运行示例见 [kaggle_run.ipynb](notebooks/kaggle_run.ipynb)。正式最终选模使用 [kaggle_final.py](notebooks/kaggle_final.py)：在启用 GPU 和 Internet 的 Kaggle 会话中将其完整粘贴到代码格，依次训练两组、逐组打包，根据两份验证历史生成 `/kaggle/working/final_selection.json`。普通批量入口负责训练，不生成这份 Kaggle 选择记录。
 
 **5. 评估与可解释性分析**（需要对应实验目录下的 `best.pt`）
 
 ```bash
-python evaluate.py --run outputs/base_resnet18
+python evaluate.py --run outputs/final_resnet18
 ```
 
 ```bash
-python explain.py --run outputs/base_resnet18
+python explain.py --run outputs/final_resnet18
 ```
+
+以上两条命令使用第 4 步训练得到的 best.pt。只查看原实验可直接打开 [最终对照](results/_compare/final.md)、[选模记录](results/_compare/final_selection.json)、[混淆矩阵](results/final_resnet18/confusion_matrix.png) 和 [Grad-CAM](results/final_resnet18/explain/gradcam_errors.png)。
 
 随机种子、数据划分和全部超参数都是固定的，每次实验的完整配置与运行环境随结果一起保存在 `outputs/<实验名>/` 下。不同 GPU 型号和 PyTorch 版本之间浮点运算有细微差异，重新训练得到的准确率可能与报告值相差零点几个百分点。
 
+## 实验记录
+
+28 项不同配置复用同一组基线。[归档](results/)中有 23 项的配置、逐轮历史、训练日志、测试指标和图表。另有五项调度配置保留了 [300 轮原始打印记录](results/_compare/sched_notebook.log) 和 [调度对照](results/_compare/sched_from_notebook.md)。测试集用于训练后的评估；各组取舍和最佳轮次依据验证集。仓库中的归档不包含模型权重和逐张预测，运行训练命令可重新生成两者。
+
 ## 结论
 
-待全部实验完成后填入。
+自设计小 CNN 在 CIFAR-10 上的最佳验证准确率为 92.82%，测试准确率为 92.46%。最终从零训练采用自实现的 CIFAR ResNet-18，结合 AutoAugment、普通交叉熵及 5 轮预热后的余弦退火，训练 200 轮。
+
+普通 ResNet-18 和增加 SE 的版本均在第 196 轮达到各自最高验证准确率，分别为 96.36% 和 96.10%。依据预先约定的验证集规则，选定普通 ResNet-18，官方测试集答对 9,568/10,000 张（95.68%）。432 个错误中，猫被判为狗 67 次、狗被判为猫 46 次。单独的 ImageNet 迁移学习对照中，ViT-B/16 微调 5 轮，验证准确率为 98.32%，测试准确率为 98.12%。
 
 ## 用法
 
@@ -109,10 +119,10 @@ python run_experiments.py --group arch
 ### 评估已训练的模型
 
 ```bash
-python evaluate.py --run outputs/base_resnet18 --tta
+python evaluate.py --run outputs/base_resnet18
 ```
 
-输出总准确率、每类准确率、最易混淆的类别对，并在 `outputs/<实验名>/eval/` 下生成混淆矩阵和误分类样本图。`--tta` 表示对原图与水平翻转图的预测取平均。
+输出总准确率、每类准确率、最易混淆的类别对，并在 `outputs/<实验名>/eval/` 下生成混淆矩阵和误分类样本图。另加 `--tta` 表示对原图与水平翻转图的预测取平均。
 
 ### 可解释性分析
 
@@ -124,7 +134,7 @@ python explain.py --run outputs/base_resnet18
 
 ## 实验内容
 
-每组对照实验只改变一个因素，其余设置与基线 `base_resnet18` 保持一致（CIFAR 版 ResNet-18、basic 增强、SGD、cosine 调度、交叉熵、60 epoch、batch 128）。
+普通 ResNet 的增强、损失与注意力对照均以同组基线为参照。小 CNN 网格和迁移学习组采用各自配置，完整参数见 run_experiments.py。默认基线为 `base_resnet18`（CIFAR 版 ResNet-18、basic 增强、SGD、cosine 调度、交叉熵、60 epoch、batch 128）。
 
 | 分组 | 实验内容 |
 |---|---|
@@ -135,7 +145,7 @@ python explain.py --run outputs/base_resnet18
 | `sched` | 学习率调度：恒定、阶梯衰减、余弦退火、warmup + 余弦、OneCycle、Plateau + 早停 |
 | `aug` | 数据增强：无增强、裁剪 + 翻转、Cutout、AutoAugment、Mixup、CutMix |
 | `loss` | 损失函数：交叉熵、标签平滑、Focal Loss |
-| `final` | 最终模型：组合各组在验证集上表现最好的设置并延长训练 |
+| `final` | 两个从零训练候选：普通 ResNet-18、SE-ResNet-18，同用 AutoAugment、交叉熵、5 轮预热＋余弦退火、200 轮、种子 42、单次原图推理。按最佳验证准确率选择，同分取普通 ResNet-18。 |
 
 ## 项目结构
 
@@ -158,8 +168,10 @@ python explain.py --run outputs/base_resnet18
 │       ├── attention.py   SE、CBAM
 │       └── pretrained.py  预训练模型微调封装
 ├── notebooks/
+│   ├── kaggle_final.py    最终选模及打包
 │   └── kaggle_run.ipynb   在 Kaggle GPU 上运行全部实验
-├── outputs/               实验结果（日志、指标、图表；可由脚本重新生成）
+├── results/               已归档的正式实验记录和对照表
+├── outputs/               从头训练时生成的权重、日志、预测和图表
 └── requirements.txt
 ```
 

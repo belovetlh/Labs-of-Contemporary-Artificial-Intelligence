@@ -1,0 +1,76 @@
+2026-11-12 05:11:50 | 实验 arch_simple_cnn | 设备 cuda | 混合精度 True
+2026-11-12 05:11:50 | 配置: {'name': 'arch_simple_cnn', 'output_dir': 'outputs', 'data_dir': 'data', 'model': 'simple_cnn', 'dropout': 0.3, 'no_pretrained_weights': False, 'aug': 'basic', 'mixup_alpha': 0.0, 'cutmix_alpha': 0.0, 'val_size': 5000, 'split_seed': 42, 'batch_size': 128, 'workers': 4, 'loss': 'ce', 'label_smoothing': 0.0, 'focal_gamma': 2.0, 'optimizer': 'sgd', 'lr': 0.1, 'weight_decay': 0.0005, 'epochs': 60, 'scheduler': 'cosine', 'warmup_epochs': 0, 'early_stop_patience': 0, 'seed': 42, 'no_amp': False, 'no_deterministic': False, 'tta': False, 'resume': True, 'debug': False}
+2026-11-12 05:11:52 | 训练集 45000 | 验证集 5000 | 测试集 10000
+2026-11-12 05:11:53 | 模型 simple_cnn | 参数量 1.15M
+2026-11-12 05:12:03 | epoch   1/60 | lr 1.00e-01 | train loss 1.3607 acc 50.27% | val loss 1.1165 acc 60.20% | 10s
+2026-11-12 05:12:12 | epoch   2/60 | lr 9.99e-02 | train loss 0.9126 acc 67.72% | val loss 1.0022 acc 64.72% | 9s
+2026-11-12 05:12:20 | epoch   3/60 | lr 9.97e-02 | train loss 0.7484 acc 73.96% | val loss 0.8908 acc 70.56% | 9s
+2026-11-12 05:12:29 | epoch   4/60 | lr 9.94e-02 | train loss 0.6574 acc 77.52% | val loss 0.7215 acc 75.98% | 9s
+2026-11-12 05:12:38 | epoch   5/60 | lr 9.89e-02 | train loss 0.5966 acc 79.41% | val loss 0.7748 acc 73.44% | 9s
+2026-11-12 05:12:47 | epoch   6/60 | lr 9.83e-02 | train loss 0.5575 acc 81.02% | val loss 0.7884 acc 73.44% | 9s
+2026-11-12 05:12:55 | epoch   7/60 | lr 9.76e-02 | train loss 0.5234 acc 82.29% | val loss 0.8997 acc 71.02% | 9s
+2026-11-12 05:13:04 | epoch   8/60 | lr 9.67e-02 | train loss 0.5017 acc 82.80% | val loss 0.7665 acc 75.84% | 9s
+2026-11-12 05:13:13 | epoch   9/60 | lr 9.57e-02 | train loss 0.4781 acc 83.57% | val loss 0.7199 acc 77.02% | 9s
+2026-11-12 05:13:21 | epoch  10/60 | lr 9.46e-02 | train loss 0.4641 acc 84.26% | val loss 0.7027 acc 77.10% | 9s
+2026-11-12 05:13:30 | epoch  11/60 | lr 9.33e-02 | train loss 0.4515 acc 84.72% | val loss 0.7719 acc 75.32% | 9s
+2026-11-12 05:13:38 | epoch  12/60 | lr 9.19e-02 | train loss 0.4350 acc 85.15% | val loss 0.7669 acc 75.38% | 9s
+2026-11-12 05:13:47 | epoch  13/60 | lr 9.05e-02 | train loss 0.4255 acc 85.53% | val loss 0.8345 acc 73.40% | 8s
+2026-11-12 05:13:56 | epoch  14/60 | lr 8.89e-02 | train loss 0.4141 acc 85.69% | val loss 0.5594 acc 81.74% | 9s
+2026-11-12 05:14:04 | epoch  15/60 | lr 8.72e-02 | train loss 0.4027 acc 86.36% | val loss 0.5633 acc 82.46% | 9s
+2026-11-12 05:14:13 | epoch  16/60 | lr 8.54e-02 | train loss 0.3981 acc 86.43% | val loss 0.5268 acc 83.40% | 9s
+2026-11-12 05:14:21 | epoch  17/60 | lr 8.35e-02 | train loss 0.3890 acc 86.65% | val loss 0.5461 acc 81.90% | 8s
+2026-11-12 05:14:30 | epoch  18/60 | lr 8.15e-02 | train loss 0.3795 acc 86.97% | val loss 0.9564 acc 74.88% | 9s
+2026-11-12 05:14:38 | epoch  19/60 | lr 7.94e-02 | train loss 0.3652 acc 87.64% | val loss 0.4747 acc 83.72% | 9s
+2026-11-12 05:14:47 | epoch  20/60 | lr 7.72e-02 | train loss 0.3609 acc 87.78% | val loss 0.5195 acc 83.30% | 8s
+2026-11-12 05:14:56 | epoch  21/60 | lr 7.50e-02 | train loss 0.3557 acc 87.78% | val loss 0.6174 acc 80.88% | 9s
+2026-11-12 05:15:04 | epoch  22/60 | lr 7.27e-02 | train loss 0.3439 acc 88.20% | val loss 0.5301 acc 83.36% | 9s
+2026-11-12 05:15:13 | epoch  23/60 | lr 7.03e-02 | train loss 0.3366 acc 88.64% | val loss 0.7023 acc 78.76% | 9s
+2026-11-12 05:15:21 | epoch  24/60 | lr 6.79e-02 | train loss 0.3309 acc 88.73% | val loss 0.5578 acc 82.20% | 9s
+2026-11-12 05:15:30 | epoch  25/60 | lr 6.55e-02 | train loss 0.3229 acc 88.89% | val loss 0.4406 acc 85.72% | 9s
+2026-11-12 05:15:38 | epoch  26/60 | lr 6.29e-02 | train loss 0.3168 acc 89.30% | val loss 0.5684 acc 82.56% | 9s
+2026-11-12 05:15:47 | epoch  27/60 | lr 6.04e-02 | train loss 0.3019 acc 89.78% | val loss 0.5087 acc 83.70% | 9s
+2026-11-12 05:15:56 | epoch  28/60 | lr 5.78e-02 | train loss 0.2961 acc 89.89% | val loss 0.4760 acc 84.24% | 9s
+2026-11-12 05:16:04 | epoch  29/60 | lr 5.52e-02 | train loss 0.2893 acc 90.11% | val loss 0.4143 acc 86.08% | 9s
+2026-11-12 05:16:13 | epoch  30/60 | lr 5.26e-02 | train loss 0.2705 acc 90.84% | val loss 0.5555 acc 82.72% | 9s
+2026-11-12 05:16:21 | epoch  31/60 | lr 5.00e-02 | train loss 0.2668 acc 90.97% | val loss 0.4384 acc 85.86% | 8s
+2026-11-12 05:16:30 | epoch  32/60 | lr 4.74e-02 | train loss 0.2617 acc 91.14% | val loss 0.3854 acc 86.94% | 9s
+2026-11-12 05:16:38 | epoch  33/60 | lr 4.48e-02 | train loss 0.2530 acc 91.45% | val loss 0.5080 acc 84.42% | 9s
+2026-11-12 05:16:47 | epoch  34/60 | lr 4.22e-02 | train loss 0.2383 acc 92.00% | val loss 0.3636 acc 88.08% | 9s
+2026-11-12 05:16:56 | epoch  35/60 | lr 3.96e-02 | train loss 0.2296 acc 92.22% | val loss 0.5309 acc 84.08% | 9s
+2026-11-12 05:17:04 | epoch  36/60 | lr 3.71e-02 | train loss 0.2161 acc 92.72% | val loss 0.4299 acc 87.00% | 9s
+2026-11-12 05:17:13 | epoch  37/60 | lr 3.45e-02 | train loss 0.2063 acc 93.16% | val loss 0.3777 acc 87.68% | 9s
+2026-11-12 05:17:22 | epoch  38/60 | lr 3.21e-02 | train loss 0.1938 acc 93.37% | val loss 0.5435 acc 83.76% | 9s
+2026-11-12 05:17:30 | epoch  39/60 | lr 2.97e-02 | train loss 0.1814 acc 93.79% | val loss 0.3830 acc 88.02% | 8s
+2026-11-12 05:17:39 | epoch  40/60 | lr 2.73e-02 | train loss 0.1740 acc 94.16% | val loss 0.3925 acc 87.68% | 9s
+2026-11-12 05:17:47 | epoch  41/60 | lr 2.50e-02 | train loss 0.1626 acc 94.60% | val loss 0.3904 acc 88.30% | 9s
+2026-11-12 05:17:56 | epoch  42/60 | lr 2.28e-02 | train loss 0.1499 acc 95.02% | val loss 0.2985 acc 90.32% | 9s
+2026-11-12 05:18:05 | epoch  43/60 | lr 2.06e-02 | train loss 0.1337 acc 95.49% | val loss 0.3830 acc 88.44% | 9s
+2026-11-12 05:18:13 | epoch  44/60 | lr 1.85e-02 | train loss 0.1204 acc 96.02% | val loss 0.3213 acc 90.16% | 9s
+2026-11-12 05:18:22 | epoch  45/60 | lr 1.65e-02 | train loss 0.1111 acc 96.48% | val loss 0.3014 acc 90.82% | 9s
+2026-11-12 05:18:30 | epoch  46/60 | lr 1.46e-02 | train loss 0.0934 acc 97.04% | val loss 0.3108 acc 90.44% | 8s
+2026-11-12 05:18:39 | epoch  47/60 | lr 1.28e-02 | train loss 0.0853 acc 97.36% | val loss 0.2693 acc 91.34% | 9s
+2026-11-12 05:18:48 | epoch  48/60 | lr 1.11e-02 | train loss 0.0727 acc 97.87% | val loss 0.2768 acc 91.96% | 9s
+2026-11-12 05:18:56 | epoch  49/60 | lr 9.55e-03 | train loss 0.0670 acc 98.07% | val loss 0.2742 acc 91.70% | 9s
+2026-11-12 05:19:05 | epoch  50/60 | lr 8.07e-03 | train loss 0.0547 acc 98.49% | val loss 0.2655 acc 92.12% | 9s
+2026-11-12 05:19:13 | epoch  51/60 | lr 6.70e-03 | train loss 0.0491 acc 98.74% | val loss 0.2513 acc 92.24% | 9s
+2026-11-12 05:19:22 | epoch  52/60 | lr 5.45e-03 | train loss 0.0417 acc 98.98% | val loss 0.2555 acc 92.26% | 9s
+2026-11-12 05:19:30 | epoch  53/60 | lr 4.32e-03 | train loss 0.0401 acc 98.99% | val loss 0.2493 acc 92.68% | 8s
+2026-11-12 05:19:39 | epoch  54/60 | lr 3.32e-03 | train loss 0.0347 acc 99.19% | val loss 0.2495 acc 92.64% | 9s
+2026-11-12 05:19:47 | epoch  55/60 | lr 2.45e-03 | train loss 0.0329 acc 99.28% | val loss 0.2509 acc 92.78% | 8s
+2026-11-12 05:19:56 | epoch  56/60 | lr 1.70e-03 | train loss 0.0302 acc 99.38% | val loss 0.2508 acc 92.70% | 9s
+2026-11-12 05:20:05 | epoch  57/60 | lr 1.09e-03 | train loss 0.0298 acc 99.42% | val loss 0.2474 acc 92.78% | 9s
+2026-11-12 05:20:13 | epoch  58/60 | lr 6.16e-04 | train loss 0.0279 acc 99.51% | val loss 0.2466 acc 92.72% | 9s
+2026-11-12 05:20:22 | epoch  59/60 | lr 2.74e-04 | train loss 0.0272 acc 99.55% | val loss 0.2457 acc 92.82% | 8s
+2026-11-12 05:20:30 | epoch  60/60 | lr 6.85e-05 | train loss 0.0276 acc 99.48% | val loss 0.2469 acc 92.78% | 9s
+2026-11-12 05:20:34 | 最优验证准确率 92.82%（第 59 轮）| 测试准确率 92.46%
+2026-11-12 05:20:34 |   airplane    94.50%
+2026-11-12 05:20:34 |   automobile  95.60%
+2026-11-12 05:20:34 |   bird        89.40%
+2026-11-12 05:20:34 |   cat         83.00%
+2026-11-12 05:20:34 |   deer        93.00%
+2026-11-12 05:20:34 |   dog         89.40%
+2026-11-12 05:20:34 |   frog        95.70%
+2026-11-12 05:20:34 |   horse       93.80%
+2026-11-12 05:20:34 |   ship        95.60%
+2026-11-12 05:20:34 |   truck       94.60%
+2026-11-12 05:21:51 | 实验 arch_simple_cnn 已完成，跳过。

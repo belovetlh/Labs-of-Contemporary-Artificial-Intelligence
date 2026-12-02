@@ -1,0 +1,213 @@
+{
+  "name": "aug_autoaugment",
+  "model": "resnet18",
+  "params": 11173962,
+  "epochs_run": 60,
+  "best_epoch": 60,
+  "best_val_acc": 0.9556000232696533,
+  "test_loss": 0.1682378202676773,
+  "test_acc": 0.9448,
+  "per_class_acc": {
+    "airplane": 0.95,
+    "automobile": 0.981,
+    "bird": 0.924,
+    "cat": 0.855,
+    "deer": 0.961,
+    "dog": 0.91,
+    "frog": 0.959,
+    "horse": 0.972,
+    "ship": 0.975,
+    "truck": 0.961
+  },
+  "confusion_matrix": [
+    [
+      950,
+      1,
+      14,
+      6,
+      3,
+      0,
+      4,
+      1,
+      16,
+      5
+    ],
+    [
+      1,
+      981,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      17
+    ],
+    [
+      9,
+      0,
+      924,
+      14,
+      20,
+      11,
+      12,
+      7,
+      3,
+      0
+    ],
+    [
+      6,
+      1,
+      21,
+      855,
+      15,
+      72,
+      17,
+      7,
+      4,
+      2
+    ],
+    [
+      2,
+      0,
+      12,
+      7,
+      961,
+      6,
+      4,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      13,
+      51,
+      17,
+      910,
+      3,
+      3,
+      1,
+      1
+    ],
+    [
+      4,
+      0,
+      14,
+      19,
+      2,
+      1,
+      959,
+      0,
+      1,
+      0
+    ],
+    [
+      4,
+      0,
+      3,
+      5,
+      9,
+      7,
+      0,
+      972,
+      0,
+      0
+    ],
+    [
+      12,
+      4,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      975,
+      4
+    ],
+    [
+      3,
+      20,
+      1,
+      3,
+      0,
+      0,
+      2,
+      2,
+      8,
+      961
+    ]
+  ],
+  "top_confusions": [
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 72
+    },
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 51
+    },
+    {
+      "true": "cat",
+      "pred": "bird",
+      "count": 21
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "count": 20
+    },
+    {
+      "true": "bird",
+      "pred": "deer",
+      "count": 20
+    }
+  ],
+  "train_minutes": 16.443314282099404,
+  "config": {
+    "name": "aug_autoaugment",
+    "output_dir": "outputs",
+    "data_dir": "data",
+    "model": "resnet18",
+    "dropout": 0.0,
+    "no_pretrained_weights": false,
+    "aug": "autoaugment",
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "val_size": 5000,
+    "split_seed": 42,
+    "batch_size": 128,
+    "workers": 4,
+    "loss": "ce",
+    "label_smoothing": 0.0,
+    "focal_gamma": 2.0,
+    "optimizer": "sgd",
+    "lr": 0.1,
+    "weight_decay": 0.0005,
+    "epochs": 60,
+    "scheduler": "cosine",
+    "warmup_epochs": 0,
+    "early_stop_patience": 0,
+    "seed": 42,
+    "no_amp": false,
+    "no_deterministic": false,
+    "tta": false,
+    "resume": true,
+    "debug": false
+  },
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  }
+}

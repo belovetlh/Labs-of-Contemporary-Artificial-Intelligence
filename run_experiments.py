@@ -19,6 +19,9 @@ BASE = {"base_resnet18": {}}
 # 自行设计的基线 CNN，使用默认超参数（lr=0.1, wd=5e-4）
 SIMPLE_CNN = {"arch_simple_cnn": {"model": "simple_cnn", "dropout": 0.3}}
 
+# 架构以外的最终候选设置完全相同。其余选项继承普通 ResNet 基线。
+FINAL_SETTINGS = {"aug": "autoaugment", "warmup_epochs": 5, "epochs": 200}
+
 GROUPS = {
     # 1. 架构对比：自行设计的基线 CNN、ResNet-18，以及加入 SE / CBAM 注意力的变体
     "arch": {
@@ -72,11 +75,10 @@ GROUPS = {
         "loss_label_smoothing": {"label_smoothing": 0.1},
         "loss_focal": {"loss": "focal", "focal_gamma": 2.0},
     },
-    # 6. 最终模型：组合各组对比实验中在验证集上表现最好的设置，并延长训练。
-    #    下面是暂定配置，应在前面各组实验跑完后根据验证集结果调整。
+    # 6. 最终组合：比较强增强和预热条件下 SE 的收益。
     "final": {
-        "final_model": {"model": "resnet18_se", "aug": "autoaugment", "cutmix_alpha": 1.0,
-                        "label_smoothing": 0.1, "warmup_epochs": 5, "epochs": 200, "tta": True},
+        "final_resnet18": {**FINAL_SETTINGS, "model": "resnet18"},
+        "final_resnet18_se": {**FINAL_SETTINGS, "model": "resnet18_se"},
     },
 }
 

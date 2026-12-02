@@ -1,0 +1,213 @@
+{
+  "name": "aug_mixup",
+  "model": "resnet18",
+  "params": 11173962,
+  "epochs_run": 60,
+  "best_epoch": 59,
+  "best_val_acc": 0.9453999996185303,
+  "test_loss": 0.29470306634902954,
+  "test_acc": 0.9458,
+  "per_class_acc": {
+    "airplane": 0.957,
+    "automobile": 0.982,
+    "bird": 0.939,
+    "cat": 0.884,
+    "deer": 0.944,
+    "dog": 0.905,
+    "frog": 0.961,
+    "horse": 0.966,
+    "ship": 0.969,
+    "truck": 0.951
+  },
+  "confusion_matrix": [
+    [
+      957,
+      4,
+      17,
+      2,
+      0,
+      0,
+      1,
+      0,
+      12,
+      7
+    ],
+    [
+      1,
+      982,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      14
+    ],
+    [
+      8,
+      0,
+      939,
+      14,
+      8,
+      8,
+      12,
+      7,
+      2,
+      2
+    ],
+    [
+      8,
+      3,
+      15,
+      884,
+      7,
+      57,
+      11,
+      8,
+      3,
+      4
+    ],
+    [
+      4,
+      0,
+      12,
+      14,
+      944,
+      9,
+      4,
+      12,
+      1,
+      0
+    ],
+    [
+      5,
+      1,
+      8,
+      61,
+      8,
+      905,
+      3,
+      7,
+      0,
+      2
+    ],
+    [
+      7,
+      0,
+      13,
+      12,
+      2,
+      1,
+      961,
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      0,
+      6,
+      6,
+      4,
+      12,
+      0,
+      966,
+      1,
+      1
+    ],
+    [
+      16,
+      6,
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      969,
+      3
+    ],
+    [
+      7,
+      34,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      6,
+      951
+    ]
+  ],
+  "top_confusions": [
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 61
+    },
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 57
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "count": 34
+    },
+    {
+      "true": "airplane",
+      "pred": "bird",
+      "count": 17
+    },
+    {
+      "true": "ship",
+      "pred": "airplane",
+      "count": 16
+    }
+  ],
+  "train_minutes": 14.893495913346609,
+  "config": {
+    "name": "aug_mixup",
+    "output_dir": "outputs",
+    "data_dir": "data",
+    "model": "resnet18",
+    "dropout": 0.0,
+    "no_pretrained_weights": false,
+    "aug": "basic",
+    "mixup_alpha": 1.0,
+    "cutmix_alpha": 0.0,
+    "val_size": 5000,
+    "split_seed": 42,
+    "batch_size": 128,
+    "workers": 4,
+    "loss": "ce",
+    "label_smoothing": 0.0,
+    "focal_gamma": 2.0,
+    "optimizer": "sgd",
+    "lr": 0.1,
+    "weight_decay": 0.0005,
+    "epochs": 60,
+    "scheduler": "cosine",
+    "warmup_epochs": 0,
+    "early_stop_patience": 0,
+    "seed": 42,
+    "no_amp": false,
+    "no_deterministic": false,
+    "tta": false,
+    "resume": true,
+    "debug": false
+  },
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  }
+}

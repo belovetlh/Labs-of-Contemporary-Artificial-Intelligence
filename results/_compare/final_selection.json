@@ -1,0 +1,15 @@
+{
+  "criterion": "best_val_acc",
+  "tie_break": "final_resnet18",
+  "candidates": {
+    "final_resnet18": {
+      "best_epoch": 196,
+      "best_val_acc": 0.9635999798774719
+    },
+    "final_resnet18_se": {
+      "best_epoch": 196,
+      "best_val_acc": 0.9610000252723694
+    }
+  },
+  "selected": "final_resnet18"
+}

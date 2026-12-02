@@ -1,0 +1,30 @@
+2026-11-29 12:12:16 | 实验 pt_mobilenet_v2 | 设备 cuda | 混合精度 True
+2026-11-29 12:12:16 | 配置: {'name': 'pt_mobilenet_v2', 'output_dir': 'outputs', 'data_dir': 'data', 'model': 'mobilenet_v2_pt', 'dropout': 0.0, 'no_pretrained_weights': False, 'aug': 'basic', 'mixup_alpha': 0.0, 'cutmix_alpha': 0.0, 'val_size': 5000, 'split_seed': 42, 'batch_size': 128, 'workers': 4, 'loss': 'ce', 'label_smoothing': 0.0, 'focal_gamma': 2.0, 'optimizer': 'sgd', 'lr': 0.01, 'weight_decay': 0.0005, 'epochs': 15, 'scheduler': 'cosine', 'warmup_epochs': 1, 'early_stop_patience': 0, 'seed': 42, 'no_amp': False, 'no_deterministic': False, 'tta': False, 'resume': True, 'debug': False}
+2026-11-29 12:12:18 | 训练集 45000 | 验证集 5000 | 测试集 10000
+2026-11-29 12:12:19 | 模型 mobilenet_v2_pt | 参数量 2.24M
+2026-11-29 12:13:27 | epoch   1/15 | lr 2.84e-05 | train loss 1.0367 acc 66.77% | val loss 0.4755 acc 83.34% | 68s
+2026-11-29 12:14:35 | epoch   2/15 | lr 1.00e-02 | train loss 0.2821 acc 90.40% | val loss 0.2757 acc 90.28% | 68s
+2026-11-29 12:15:43 | epoch   3/15 | lr 9.87e-03 | train loss 0.1922 acc 93.38% | val loss 0.1919 acc 93.40% | 68s
+2026-11-29 12:16:51 | epoch   4/15 | lr 9.50e-03 | train loss 0.1402 acc 95.15% | val loss 0.1809 acc 93.68% | 68s
+2026-11-29 12:17:59 | epoch   5/15 | lr 8.91e-03 | train loss 0.1062 acc 96.34% | val loss 0.1707 acc 94.38% | 68s
+2026-11-29 12:19:07 | epoch   6/15 | lr 8.12e-03 | train loss 0.0786 acc 97.28% | val loss 0.1877 acc 93.88% | 68s
+2026-11-29 12:20:15 | epoch   7/15 | lr 7.17e-03 | train loss 0.0602 acc 97.91% | val loss 0.1642 acc 94.76% | 68s
+2026-11-29 12:21:23 | epoch   8/15 | lr 6.11e-03 | train loss 0.0468 acc 98.42% | val loss 0.1499 acc 95.32% | 68s
+2026-11-29 12:22:31 | epoch   9/15 | lr 5.00e-03 | train loss 0.0340 acc 98.97% | val loss 0.1403 acc 95.74% | 68s
+2026-11-29 12:23:40 | epoch  10/15 | lr 3.89e-03 | train loss 0.0272 acc 99.16% | val loss 0.1471 acc 95.68% | 68s
+2026-11-29 12:24:48 | epoch  11/15 | lr 2.83e-03 | train loss 0.0210 acc 99.40% | val loss 0.1478 acc 95.94% | 68s
+2026-11-29 12:25:56 | epoch  12/15 | lr 1.88e-03 | train loss 0.0188 acc 99.46% | val loss 0.1459 acc 95.80% | 68s
+2026-11-29 12:27:04 | epoch  13/15 | lr 1.09e-03 | train loss 0.0165 acc 99.56% | val loss 0.1454 acc 95.82% | 68s
+2026-11-29 12:28:12 | epoch  14/15 | lr 4.95e-04 | train loss 0.0159 acc 99.58% | val loss 0.1439 acc 95.82% | 68s
+2026-11-29 12:29:20 | epoch  15/15 | lr 1.25e-04 | train loss 0.0148 acc 99.60% | val loss 0.1438 acc 95.76% | 68s
+2026-11-29 12:29:27 | 最优验证准确率 95.94%（第 11 轮）| 测试准确率 95.56%
+2026-11-29 12:29:27 |   airplane    95.60%
+2026-11-29 12:29:27 |   automobile  98.10%
+2026-11-29 12:29:27 |   bird        95.20%
+2026-11-29 12:29:27 |   cat         90.60%
+2026-11-29 12:29:27 |   deer        96.10%
+2026-11-29 12:29:27 |   dog         92.50%
+2026-11-29 12:29:27 |   frog        97.40%
+2026-11-29 12:29:27 |   horse       95.70%
+2026-11-29 12:29:27 |   ship        97.90%
+2026-11-29 12:29:27 |   truck       96.50%

@@ -1,0 +1,213 @@
+{
+  "name": "pt_mobilenet_v2",
+  "model": "mobilenet_v2_pt",
+  "params": 2236682,
+  "epochs_run": 15,
+  "best_epoch": 11,
+  "best_val_acc": 0.9593999981880188,
+  "test_loss": 0.14668060839176178,
+  "test_acc": 0.9556,
+  "per_class_acc": {
+    "airplane": 0.956,
+    "automobile": 0.981,
+    "bird": 0.952,
+    "cat": 0.906,
+    "deer": 0.961,
+    "dog": 0.925,
+    "frog": 0.974,
+    "horse": 0.957,
+    "ship": 0.979,
+    "truck": 0.965
+  },
+  "confusion_matrix": [
+    [
+      956,
+      1,
+      6,
+      3,
+      2,
+      0,
+      0,
+      1,
+      26,
+      5
+    ],
+    [
+      2,
+      981,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      15
+    ],
+    [
+      9,
+      0,
+      952,
+      9,
+      11,
+      5,
+      11,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      0,
+      9,
+      906,
+      7,
+      63,
+      7,
+      2,
+      1,
+      4
+    ],
+    [
+      1,
+      0,
+      7,
+      13,
+      961,
+      2,
+      4,
+      12,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      6,
+      51,
+      5,
+      925,
+      1,
+      9,
+      0,
+      2
+    ],
+    [
+      3,
+      1,
+      6,
+      10,
+      1,
+      3,
+      974,
+      1,
+      0,
+      1
+    ],
+    [
+      5,
+      0,
+      3,
+      8,
+      16,
+      10,
+      1,
+      957,
+      0,
+      0
+    ],
+    [
+      13,
+      4,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      979,
+      2
+    ],
+    [
+      4,
+      25,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      965
+    ]
+  ],
+  "top_confusions": [
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 63
+    },
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 51
+    },
+    {
+      "true": "airplane",
+      "pred": "ship",
+      "count": 26
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "count": 25
+    },
+    {
+      "true": "horse",
+      "pred": "deer",
+      "count": 16
+    }
+  ],
+  "train_minutes": 17.000121871630352,
+  "config": {
+    "name": "pt_mobilenet_v2",
+    "output_dir": "outputs",
+    "data_dir": "data",
+    "model": "mobilenet_v2_pt",
+    "dropout": 0.0,
+    "no_pretrained_weights": false,
+    "aug": "basic",
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "val_size": 5000,
+    "split_seed": 42,
+    "batch_size": 128,
+    "workers": 4,
+    "loss": "ce",
+    "label_smoothing": 0.0,
+    "focal_gamma": 2.0,
+    "optimizer": "sgd",
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "epochs": 15,
+    "scheduler": "cosine",
+    "warmup_epochs": 1,
+    "early_stop_patience": 0,
+    "seed": 42,
+    "no_amp": false,
+    "no_deterministic": false,
+    "tta": false,
+    "resume": true,
+    "debug": false
+  },
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  }
+}

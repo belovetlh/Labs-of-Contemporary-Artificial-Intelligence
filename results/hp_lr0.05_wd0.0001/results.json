@@ -1,0 +1,213 @@
+{
+  "name": "hp_lr0.05_wd0.0001",
+  "model": "simple_cnn",
+  "params": 1148874,
+  "epochs_run": 60,
+  "best_epoch": 58,
+  "best_val_acc": 0.9164000153541565,
+  "test_loss": 0.386122465133667,
+  "test_acc": 0.9098,
+  "per_class_acc": {
+    "airplane": 0.928,
+    "automobile": 0.958,
+    "bird": 0.875,
+    "cat": 0.814,
+    "deer": 0.914,
+    "dog": 0.856,
+    "frog": 0.938,
+    "horse": 0.929,
+    "ship": 0.941,
+    "truck": 0.945
+  },
+  "confusion_matrix": [
+    [
+      928,
+      4,
+      21,
+      3,
+      6,
+      1,
+      1,
+      3,
+      23,
+      10
+    ],
+    [
+      2,
+      958,
+      1,
+      2,
+      0,
+      0,
+      0,
+      1,
+      9,
+      27
+    ],
+    [
+      16,
+      0,
+      875,
+      23,
+      35,
+      13,
+      27,
+      6,
+      3,
+      2
+    ],
+    [
+      10,
+      2,
+      26,
+      814,
+      30,
+      74,
+      18,
+      16,
+      3,
+      7
+    ],
+    [
+      1,
+      1,
+      19,
+      17,
+      914,
+      12,
+      18,
+      18,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      14,
+      73,
+      26,
+      856,
+      5,
+      18,
+      1,
+      2
+    ],
+    [
+      2,
+      3,
+      15,
+      25,
+      9,
+      1,
+      938,
+      3,
+      1,
+      3
+    ],
+    [
+      7,
+      0,
+      9,
+      14,
+      19,
+      17,
+      1,
+      929,
+      0,
+      4
+    ],
+    [
+      30,
+      6,
+      5,
+      5,
+      0,
+      1,
+      2,
+      1,
+      941,
+      9
+    ],
+    [
+      10,
+      29,
+      2,
+      3,
+      1,
+      0,
+      1,
+      1,
+      8,
+      945
+    ]
+  ],
+  "top_confusions": [
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 74
+    },
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 73
+    },
+    {
+      "true": "bird",
+      "pred": "deer",
+      "count": 35
+    },
+    {
+      "true": "ship",
+      "pred": "airplane",
+      "count": 30
+    },
+    {
+      "true": "cat",
+      "pred": "deer",
+      "count": 30
+    }
+  ],
+  "train_minutes": 8.381490711371104,
+  "config": {
+    "name": "hp_lr0.05_wd0.0001",
+    "output_dir": "outputs",
+    "data_dir": "data",
+    "model": "simple_cnn",
+    "dropout": 0.3,
+    "no_pretrained_weights": false,
+    "aug": "basic",
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "val_size": 5000,
+    "split_seed": 42,
+    "batch_size": 128,
+    "workers": 4,
+    "loss": "ce",
+    "label_smoothing": 0.0,
+    "focal_gamma": 2.0,
+    "optimizer": "sgd",
+    "lr": 0.05,
+    "weight_decay": 0.0001,
+    "epochs": 60,
+    "scheduler": "cosine",
+    "warmup_epochs": 0,
+    "early_stop_patience": 0,
+    "seed": 42,
+    "no_amp": false,
+    "no_deterministic": false,
+    "tta": false,
+    "resume": true,
+    "debug": false
+  },
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  }
+}

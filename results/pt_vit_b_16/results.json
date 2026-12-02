@@ -1,0 +1,213 @@
+{
+  "name": "pt_vit_b_16",
+  "model": "vit_b_16_pt",
+  "params": 85806346,
+  "epochs_run": 5,
+  "best_epoch": 5,
+  "best_val_acc": 0.9832000136375427,
+  "test_loss": 0.0679786428809166,
+  "test_acc": 0.9812,
+  "per_class_acc": {
+    "airplane": 0.983,
+    "automobile": 0.983,
+    "bird": 0.987,
+    "cat": 0.964,
+    "deer": 0.984,
+    "dog": 0.961,
+    "frog": 0.994,
+    "horse": 0.979,
+    "ship": 0.995,
+    "truck": 0.982
+  },
+  "confusion_matrix": [
+    [
+      983,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      8,
+      4
+    ],
+    [
+      1,
+      983,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      12
+    ],
+    [
+      3,
+      0,
+      987,
+      5,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      964,
+      3,
+      19,
+      7,
+      3,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      6,
+      984,
+      0,
+      1,
+      5,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      31,
+      5,
+      961,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      994,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      2,
+      2,
+      6,
+      10,
+      0,
+      979,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      995,
+      0
+    ],
+    [
+      2,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      982
+    ]
+  ],
+  "top_confusions": [
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 31
+    },
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 19
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "count": 14
+    },
+    {
+      "true": "automobile",
+      "pred": "truck",
+      "count": 12
+    },
+    {
+      "true": "horse",
+      "pred": "dog",
+      "count": 10
+    }
+  ],
+  "train_minutes": 35.491462071736656,
+  "config": {
+    "name": "pt_vit_b_16",
+    "output_dir": "outputs",
+    "data_dir": "data",
+    "model": "vit_b_16_pt",
+    "dropout": 0.0,
+    "no_pretrained_weights": false,
+    "aug": "basic",
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "val_size": 5000,
+    "split_seed": 42,
+    "batch_size": 64,
+    "workers": 4,
+    "loss": "ce",
+    "label_smoothing": 0.0,
+    "focal_gamma": 2.0,
+    "optimizer": "adamw",
+    "lr": 5e-05,
+    "weight_decay": 0.05,
+    "epochs": 5,
+    "scheduler": "cosine",
+    "warmup_epochs": 1,
+    "early_stop_patience": 0,
+    "seed": 42,
+    "no_amp": false,
+    "no_deterministic": false,
+    "tta": false,
+    "resume": true,
+    "debug": false
+  },
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  }
+}

@@ -1,0 +1,75 @@
+2026-11-29 07:07:24 | 实验 aug_mixup | 设备 cuda | 混合精度 True
+2026-11-29 07:07:24 | 配置: {'name': 'aug_mixup', 'output_dir': 'outputs', 'data_dir': 'data', 'model': 'resnet18', 'dropout': 0.0, 'no_pretrained_weights': False, 'aug': 'basic', 'mixup_alpha': 1.0, 'cutmix_alpha': 0.0, 'val_size': 5000, 'split_seed': 42, 'batch_size': 128, 'workers': 4, 'loss': 'ce', 'label_smoothing': 0.0, 'focal_gamma': 2.0, 'optimizer': 'sgd', 'lr': 0.1, 'weight_decay': 0.0005, 'epochs': 60, 'scheduler': 'cosine', 'warmup_epochs': 0, 'early_stop_patience': 0, 'seed': 42, 'no_amp': False, 'no_deterministic': False, 'tta': False, 'resume': True, 'debug': False}
+2026-11-29 07:07:26 | 训练集 45000 | 验证集 5000 | 测试集 10000
+2026-11-29 07:07:27 | 模型 resnet18 | 参数量 11.17M
+2026-11-29 07:07:43 | epoch   1/60 | lr 1.00e-01 | train loss 2.3273 acc 18.20% | val loss 1.8292 acc 33.28% | 16s
+2026-11-29 07:07:58 | epoch   2/60 | lr 9.99e-02 | train loss 1.9326 acc 29.99% | val loss 1.6186 acc 39.84% | 15s
+2026-11-29 07:08:13 | epoch   3/60 | lr 9.97e-02 | train loss 1.7945 acc 37.24% | val loss 1.3840 acc 49.98% | 15s
+2026-11-29 07:08:29 | epoch   4/60 | lr 9.94e-02 | train loss 1.6818 acc 43.59% | val loss 1.3687 acc 51.02% | 15s
+2026-11-29 07:08:43 | epoch   5/60 | lr 9.89e-02 | train loss 1.5502 acc 49.67% | val loss 1.3045 acc 54.68% | 15s
+2026-11-29 07:08:58 | epoch   6/60 | lr 9.83e-02 | train loss 1.4648 acc 53.08% | val loss 0.9290 acc 68.98% | 15s
+2026-11-29 07:09:13 | epoch   7/60 | lr 9.76e-02 | train loss 1.4240 acc 55.13% | val loss 0.9008 acc 72.66% | 15s
+2026-11-29 07:09:28 | epoch   8/60 | lr 9.67e-02 | train loss 1.3480 acc 57.95% | val loss 0.9211 acc 70.12% | 15s
+2026-11-29 07:09:44 | epoch   9/60 | lr 9.57e-02 | train loss 1.3452 acc 58.49% | val loss 0.7704 acc 77.06% | 15s
+2026-11-29 07:09:59 | epoch  10/60 | lr 9.46e-02 | train loss 1.3355 acc 58.49% | val loss 0.9252 acc 71.62% | 15s
+2026-11-29 07:10:14 | epoch  11/60 | lr 9.33e-02 | train loss 1.2722 acc 60.77% | val loss 0.7247 acc 76.78% | 15s
+2026-11-29 07:10:29 | epoch  12/60 | lr 9.19e-02 | train loss 1.2596 acc 61.30% | val loss 0.7153 acc 78.26% | 15s
+2026-11-29 07:10:44 | epoch  13/60 | lr 9.05e-02 | train loss 1.2378 acc 62.11% | val loss 0.7682 acc 78.64% | 15s
+2026-11-29 07:10:59 | epoch  14/60 | lr 8.89e-02 | train loss 1.2551 acc 61.64% | val loss 0.7559 acc 79.30% | 15s
+2026-11-29 07:11:14 | epoch  15/60 | lr 8.72e-02 | train loss 1.2263 acc 62.67% | val loss 0.6755 acc 81.26% | 15s
+2026-11-29 07:11:29 | epoch  16/60 | lr 8.54e-02 | train loss 1.1845 acc 64.41% | val loss 0.7317 acc 79.26% | 15s
+2026-11-29 07:11:44 | epoch  17/60 | lr 8.35e-02 | train loss 1.2314 acc 62.78% | val loss 0.6211 acc 82.10% | 15s
+2026-11-29 07:11:59 | epoch  18/60 | lr 8.15e-02 | train loss 1.1957 acc 63.73% | val loss 0.7340 acc 78.52% | 15s
+2026-11-29 07:12:13 | epoch  19/60 | lr 7.94e-02 | train loss 1.2026 acc 63.40% | val loss 0.6965 acc 80.74% | 15s
+2026-11-29 07:12:28 | epoch  20/60 | lr 7.72e-02 | train loss 1.1642 acc 65.34% | val loss 0.7691 acc 78.38% | 15s
+2026-11-29 07:12:43 | epoch  21/60 | lr 7.50e-02 | train loss 1.1957 acc 63.61% | val loss 0.6926 acc 81.74% | 15s
+2026-11-29 07:12:58 | epoch  22/60 | lr 7.27e-02 | train loss 1.1754 acc 64.61% | val loss 0.6741 acc 81.04% | 15s
+2026-11-29 07:13:13 | epoch  23/60 | lr 7.03e-02 | train loss 1.1501 acc 65.54% | val loss 0.5642 acc 85.54% | 15s
+2026-11-29 07:13:28 | epoch  24/60 | lr 6.79e-02 | train loss 1.1363 acc 66.13% | val loss 0.6824 acc 81.02% | 15s
+2026-11-29 07:13:43 | epoch  25/60 | lr 6.55e-02 | train loss 1.1742 acc 64.35% | val loss 0.5802 acc 85.20% | 15s
+2026-11-29 07:13:58 | epoch  26/60 | lr 6.29e-02 | train loss 1.1505 acc 65.27% | val loss 0.5516 acc 87.78% | 15s
+2026-11-29 07:14:13 | epoch  27/60 | lr 6.04e-02 | train loss 1.1146 acc 66.66% | val loss 0.6227 acc 82.64% | 15s
+2026-11-29 07:14:28 | epoch  28/60 | lr 5.78e-02 | train loss 1.1032 acc 66.91% | val loss 0.4977 acc 87.46% | 15s
+2026-11-29 07:14:43 | epoch  29/60 | lr 5.52e-02 | train loss 1.1241 acc 66.17% | val loss 0.6106 acc 85.32% | 15s
+2026-11-29 07:14:58 | epoch  30/60 | lr 5.26e-02 | train loss 1.0936 acc 67.21% | val loss 0.5255 acc 87.46% | 15s
+2026-11-29 07:15:13 | epoch  31/60 | lr 5.00e-02 | train loss 1.1194 acc 66.22% | val loss 0.5082 acc 87.46% | 15s
+2026-11-29 07:15:28 | epoch  32/60 | lr 4.74e-02 | train loss 1.1039 acc 67.00% | val loss 0.5452 acc 86.94% | 15s
+2026-11-29 07:15:43 | epoch  33/60 | lr 4.48e-02 | train loss 1.0997 acc 66.97% | val loss 0.5541 acc 87.24% | 15s
+2026-11-29 07:15:58 | epoch  34/60 | lr 4.22e-02 | train loss 1.0492 acc 68.86% | val loss 0.5043 acc 86.70% | 15s
+2026-11-29 07:16:13 | epoch  35/60 | lr 3.96e-02 | train loss 1.0711 acc 68.10% | val loss 0.4877 acc 88.40% | 15s
+2026-11-29 07:16:28 | epoch  36/60 | lr 3.71e-02 | train loss 1.0336 acc 68.93% | val loss 0.4899 acc 88.16% | 15s
+2026-11-29 07:16:43 | epoch  37/60 | lr 3.45e-02 | train loss 1.0217 acc 69.46% | val loss 0.5125 acc 88.06% | 15s
+2026-11-29 07:16:58 | epoch  38/60 | lr 3.21e-02 | train loss 1.0343 acc 69.22% | val loss 0.4662 acc 89.88% | 15s
+2026-11-29 07:17:13 | epoch  39/60 | lr 2.97e-02 | train loss 1.0248 acc 68.99% | val loss 0.4211 acc 90.00% | 15s
+2026-11-29 07:17:28 | epoch  40/60 | lr 2.73e-02 | train loss 1.0255 acc 69.22% | val loss 0.4342 acc 90.04% | 15s
+2026-11-29 07:17:43 | epoch  41/60 | lr 2.50e-02 | train loss 0.9799 acc 71.17% | val loss 0.4419 acc 90.60% | 15s
+2026-11-29 07:17:58 | epoch  42/60 | lr 2.28e-02 | train loss 0.9679 acc 71.25% | val loss 0.3789 acc 91.22% | 15s
+2026-11-29 07:18:13 | epoch  43/60 | lr 2.06e-02 | train loss 0.9908 acc 69.96% | val loss 0.3546 acc 91.54% | 15s
+2026-11-29 07:18:28 | epoch  44/60 | lr 1.85e-02 | train loss 1.0133 acc 68.90% | val loss 0.3916 acc 92.10% | 15s
+2026-11-29 07:18:43 | epoch  45/60 | lr 1.65e-02 | train loss 0.9359 acc 72.06% | val loss 0.4028 acc 92.16% | 15s
+2026-11-29 07:18:58 | epoch  46/60 | lr 1.46e-02 | train loss 0.9379 acc 71.82% | val loss 0.3920 acc 91.60% | 15s
+2026-11-29 07:19:13 | epoch  47/60 | lr 1.28e-02 | train loss 0.9215 acc 72.50% | val loss 0.3563 acc 92.30% | 15s
+2026-11-29 07:19:28 | epoch  48/60 | lr 1.11e-02 | train loss 0.9297 acc 72.23% | val loss 0.3668 acc 92.20% | 15s
+2026-11-29 07:19:43 | epoch  49/60 | lr 9.55e-03 | train loss 0.9218 acc 71.65% | val loss 0.3680 acc 93.02% | 15s
+2026-11-29 07:19:58 | epoch  50/60 | lr 8.07e-03 | train loss 0.8864 acc 73.47% | val loss 0.3166 acc 93.70% | 15s
+2026-11-29 07:20:13 | epoch  51/60 | lr 6.70e-03 | train loss 0.9426 acc 70.67% | val loss 0.3553 acc 93.58% | 15s
+2026-11-29 07:20:28 | epoch  52/60 | lr 5.45e-03 | train loss 0.9274 acc 70.48% | val loss 0.3145 acc 93.68% | 15s
+2026-11-29 07:20:43 | epoch  53/60 | lr 4.32e-03 | train loss 0.8561 acc 74.17% | val loss 0.3209 acc 93.88% | 15s
+2026-11-29 07:20:58 | epoch  54/60 | lr 3.32e-03 | train loss 0.8873 acc 72.61% | val loss 0.2828 acc 93.90% | 15s
+2026-11-29 07:21:13 | epoch  55/60 | lr 2.45e-03 | train loss 0.8509 acc 73.89% | val loss 0.3202 acc 94.30% | 15s
+2026-11-29 07:21:28 | epoch  56/60 | lr 1.70e-03 | train loss 0.8691 acc 73.12% | val loss 0.3258 acc 94.24% | 15s
+2026-11-29 07:21:43 | epoch  57/60 | lr 1.09e-03 | train loss 0.8746 acc 72.33% | val loss 0.3144 acc 94.20% | 15s
+2026-11-29 07:21:58 | epoch  58/60 | lr 6.16e-04 | train loss 0.8614 acc 72.91% | val loss 0.2936 acc 94.36% | 15s
+2026-11-29 07:22:13 | epoch  59/60 | lr 2.74e-04 | train loss 0.8375 acc 74.57% | val loss 0.2958 acc 94.54% | 15s
+2026-11-29 07:22:28 | epoch  60/60 | lr 6.85e-05 | train loss 0.8230 acc 74.88% | val loss 0.3022 acc 94.34% | 15s
+2026-11-29 07:22:32 | 最优验证准确率 94.54%（第 59 轮）| 测试准确率 94.58%
+2026-11-29 07:22:32 |   airplane    95.70%
+2026-11-29 07:22:32 |   automobile  98.20%
+2026-11-29 07:22:32 |   bird        93.90%
+2026-11-29 07:22:32 |   cat         88.40%
+2026-11-29 07:22:32 |   deer        94.40%
+2026-11-29 07:22:32 |   dog         90.50%
+2026-11-29 07:22:32 |   frog        96.10%
+2026-11-29 07:22:32 |   horse       96.60%
+2026-11-29 07:22:32 |   ship        96.90%
+2026-11-29 07:22:32 |   truck       95.10%

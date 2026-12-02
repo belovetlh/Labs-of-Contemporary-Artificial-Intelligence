@@ -1,0 +1,213 @@
+{
+  "name": "aug_cutmix",
+  "model": "resnet18",
+  "params": 11173962,
+  "epochs_run": 60,
+  "best_epoch": 58,
+  "best_val_acc": 0.9513999819755554,
+  "test_loss": 0.18612748384475708,
+  "test_acc": 0.9501,
+  "per_class_acc": {
+    "airplane": 0.954,
+    "automobile": 0.974,
+    "bird": 0.936,
+    "cat": 0.901,
+    "deer": 0.966,
+    "dog": 0.893,
+    "frog": 0.976,
+    "horse": 0.964,
+    "ship": 0.976,
+    "truck": 0.961
+  },
+  "confusion_matrix": [
+    [
+      954,
+      4,
+      5,
+      6,
+      2,
+      0,
+      2,
+      1,
+      22,
+      4
+    ],
+    [
+      3,
+      974,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      20
+    ],
+    [
+      7,
+      0,
+      936,
+      17,
+      12,
+      9,
+      16,
+      2,
+      1,
+      0
+    ],
+    [
+      3,
+      1,
+      14,
+      901,
+      14,
+      38,
+      15,
+      8,
+      2,
+      4
+    ],
+    [
+      2,
+      0,
+      7,
+      6,
+      966,
+      9,
+      6,
+      4,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      12,
+      66,
+      17,
+      893,
+      3,
+      6,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      11,
+      7,
+      3,
+      1,
+      976,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      8,
+      8,
+      5,
+      10,
+      2,
+      964,
+      0,
+      0
+    ],
+    [
+      11,
+      4,
+      2,
+      1,
+      0,
+      0,
+      1,
+      0,
+      976,
+      5
+    ],
+    [
+      5,
+      20,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      10,
+      961
+    ]
+  ],
+  "top_confusions": [
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 66
+    },
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 38
+    },
+    {
+      "true": "airplane",
+      "pred": "ship",
+      "count": 22
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "count": 20
+    },
+    {
+      "true": "automobile",
+      "pred": "truck",
+      "count": 20
+    }
+  ],
+  "train_minutes": 14.799872831503551,
+  "config": {
+    "name": "aug_cutmix",
+    "output_dir": "outputs",
+    "data_dir": "data",
+    "model": "resnet18",
+    "dropout": 0.0,
+    "no_pretrained_weights": false,
+    "aug": "basic",
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 1.0,
+    "val_size": 5000,
+    "split_seed": 42,
+    "batch_size": 128,
+    "workers": 4,
+    "loss": "ce",
+    "label_smoothing": 0.0,
+    "focal_gamma": 2.0,
+    "optimizer": "sgd",
+    "lr": 0.1,
+    "weight_decay": 0.0005,
+    "epochs": 60,
+    "scheduler": "cosine",
+    "warmup_epochs": 0,
+    "early_stop_patience": 0,
+    "seed": 42,
+    "no_amp": false,
+    "no_deterministic": false,
+    "tta": false,
+    "resume": true,
+    "debug": false
+  },
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  }
+}
