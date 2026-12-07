@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 严禁上传数据集缓存与模型权重文件
+data/
+datasets_cache/
+hf_cache/
+checkpoints/
+weights/
+saved_models/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# 打包临时目录与最终提交压缩包
+dist_submit/
+*.zip
+*.tar.gz
+
+# 课程指导书与模板（仅本地留存，不上传 GitHub）
+当代人工智能作业四.pdf
+实验报告模板.docx
+实验报告模板.pdf
+
