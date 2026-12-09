@@ -82,16 +82,21 @@ def compute_bertscore_deberta(cands: List[str], refs: List[str]) -> Dict[str, fl
     - backbone: microsoft/deberta-large-mnli
     - lang: "en"
     - 使用默认参数，核心返回值为 Average F1
+    注：兼容新版 transformers/tokenizers 中 deberta-large-mnli 的 model_max_length=1e30
+    在 enable_truncation 时触发 OverflowError 的上游兼容性问题，钳制为模型原生上限 512
+    （Multi30k 句长远小于 512，不影响任何 token 切分与分数结果）。
     """
-    from bert_score import score as bert_score_fn
+    from bert_score import BERTScorer
 
-    P, R, F1 = bert_score_fn(
-        cands,
-        refs,
+    scorer = BERTScorer(
         model_type="microsoft/deberta-large-mnli",
         lang="en",
-        verbose=True,
     )
+    tok = getattr(scorer, "_tokenizer", None)
+    if tok is not None and getattr(tok, "model_max_length", 512) > 100000:
+        tok.model_max_length = 512
+
+    P, R, F1 = scorer.score(cands, refs, verbose=True)
     return {
         "bertscore_precision": round(float(P.mean().item()), 4),
         "bertscore_recall": round(float(R.mean().item()), 4),
